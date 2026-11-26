@@ -1,0 +1,85 @@
+# Synthetic assumptions for a contract packaging manufacturer.
+# Regenerate with: python scripts/generate_assumptions.py
+# hist = 2023-2025 observed drivers; fcst/base/downside = 2026-2030.
+company: Contract packaging manufacturer (food, personal care, pharma), synthetic
+seed: 2026
+unit_scale: 1000000
+days_in_year: 365
+tolerance: 0.01
+rate_tolerance: 1.0e-09
+segments:
+  food: {volume_millions: 135.0, price: 0.52}
+  personal_care: {volume_millions: 80.0, price: 0.78}
+  pharma: {volume_millions: 34.0, price: 1.52}
+opening: {cash: 13500000, accounts_receivable: 22971890, inventory: 20332900, net_ppe: 72000000, accounts_payable: 15989950,
+  revolver: 6000000, term_loan: 105000000, common_equity: 42000000, retained_earnings: -40185160}
+volume_growth:
+  food:
+    hist: [0.0274, 0.032, 0.0321]
+    base: [0.0369, 0.0308, 0.0318, 0.0348, 0.0345]
+    downside: [0.0369, -0.18, 0.07, 0.05, 0.04]
+  personal_care:
+    hist: [0.0403, 0.0488, 0.0444]
+    base: [0.0475, 0.0465, 0.0464, 0.0427, 0.043]
+    downside: [0.0475, -0.18, 0.07, 0.05, 0.04]
+  pharma:
+    hist: [0.0695, 0.0715, 0.0765]
+    base: [0.0666, 0.0656, 0.0612, 0.0667, 0.0639]
+    downside: [0.0666, -0.18, 0.07, 0.05, 0.04]
+price_growth:
+  food:
+    hist: [0.0207, 0.0193, 0.0204]
+    fcst: [0.0181, 0.018, 0.0173, 0.016, 0.0175]
+  personal_care:
+    hist: [0.0199, 0.0196, 0.0188]
+    fcst: [0.018, 0.0161, 0.0143, 0.0154, 0.0162]
+  pharma:
+    hist: [0.0205, 0.0204, 0.0215]
+    fcst: [0.019, 0.0175, 0.019, 0.02, 0.0194]
+gross_margin:
+  hist: [0.2199, 0.2233, 0.2181]
+  base: [0.225, 0.225, 0.226, 0.226, 0.226]
+  downside: [0.225, 0.175, 0.201, 0.216, 0.226]
+sga_fixed_opening: 13000000
+sga_fixed_growth:
+  hist: [0.03, 0.03, 0.03]
+  fcst: [0.03, 0.03, 0.03, 0.03, 0.03]
+sga_variable_pct:
+  hist: [0.015, 0.015, 0.015]
+  fcst: [0.015, 0.015, 0.015, 0.015, 0.015]
+dso:
+  hist: [44.8, 45.9, 45.0]
+  fcst: [45.0, 45.0, 45.0, 45.0, 45.0]
+dio:
+  hist: [51.0, 50.1, 50.4]
+  fcst: [50.0, 50.0, 50.0, 50.0, 50.0]
+dpo:
+  hist: [40.3, 40.1, 41.4]
+  fcst: [41.0, 41.0, 41.0, 41.0, 41.0]
+capex_pct_revenue:
+  hist: [0.0503, 0.0456, 0.0487]
+  fcst: [0.05, 0.05, 0.05, 0.05, 0.05]
+tax_rate:
+  hist: [0.25, 0.25, 0.25]
+  fcst: [0.25, 0.25, 0.25, 0.25, 0.25]
+dividend_payout:
+  hist: [0.25, 0.25, 0.25]
+  fcst: [0.25, 0.25, 0.25, 0.25, 0.25]
+ppe: {useful_life_years: 10, existing_remaining_life_years: 9}
+debt:
+  term_loan_rate:
+    hist: [0.075, 0.075, 0.075]
+    fcst: [0.075, 0.075, 0.075, 0.075, 0.075]
+  term_loan_amortisation:
+    hist: [6000000, 6000000, 7000000]
+    fcst: [9000000, 9000000, 9000000, 9000000, 9000000]
+  revolver_rate:
+    hist: [0.06, 0.06, 0.06]
+    fcst: [0.06, 0.06, 0.06, 0.06, 0.06]
+  revolver_limit:
+    hist: [35000000, 35000000, 35000000]
+    fcst: [35000000, 35000000, 35000000, 35000000, 35000000]
+  minimum_cash:
+    hist: [10000000, 11000000, 12000000]
+    fcst: [12000000, 12000000, 12000000, 12000000, 12000000]
+dcf: {wacc: 0.09, terminal_growth: 0.02, exit_multiple: 8.0, mid_year: true, wacc_step: 0.005, growth_step: 0.005}
